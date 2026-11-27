@@ -289,18 +289,25 @@ Output these exact 7 headings prefixed with "### ":
   }
 
   async function callGemini(apiKey, userPrompt) {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-        contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-        generationConfig: { temperature: 0.2 }
-      })
-    });
-    if (!res.ok) throw new Error(`Gemini Error ${res.status}: ${await res.text()}`);
-    const json = await res.json();
-    return json.candidates[0].content.parts[0].text;
+    const models = ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
+    let lastErr = null;
+    for (const model of models) {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+          contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+          generationConfig: { temperature: 0.2 }
+        })
+      });
+      if (res.ok) {
+        const json = await res.json();
+        return json.candidates[0].content.parts[0].text;
+      }
+      lastErr = new Error(`Gemini (${model}) Error ${res.status}: ${await res.text()}`);
+    }
+    throw lastErr;
   }
 
   function escapeHtml(s) {

@@ -6,179 +6,116 @@
   <title>5-Role Crypto Research Desk</title>
   <style>
     :root {
-      --bg: #0b0e14;
-      --surface: #131822;
-      --surface-2: #1a2130;
-      --border: #263042;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --accent: #3b82f6;
-      --green: #10b981;
-      --red: #ef4444;
-      --amber: #f59e0b;
-      --purple: #a855f7;
+      --bg: #0b0e14; --surface: #131822; --surface-2: #1a2130;
+      --border: #263042; --text: #e6edf3; --muted: #8b949e;
+      --accent: #3b82f6; --green: #10b981; --red: #ef4444;
+      --amber: #f59e0b; --purple: #a855f7;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      padding: 12px;
-      max-width: 720px;
-      margin: 0 auto;
+      background: var(--bg); color: var(--text); line-height: 1.5;
+      padding: 12px; max-width: 720px; margin: 0 auto;
     }
     header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-bottom: 12px;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 14px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px;
     }
-    header h1 { font-size: 16px; font-weight: 700; letter-spacing: 0.3px; }
+    header h1 { font-size: 16px; font-weight: 700; }
     .badge {
-      font-size: 11px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(59, 130, 246, 0.15);
-      color: #60a5fa;
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      cursor: pointer;
+      font-size: 11px; padding: 4px 10px; border-radius: 999px;
+      background: rgba(59, 130, 246, 0.15); color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.35); cursor: pointer;
     }
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      margin-bottom: 12px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px; margin-bottom: 12px;
     }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     label {
-      display: block;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--muted);
-      margin-bottom: 5px;
+      display: block; font-size: 11px; text-transform: uppercase;
+      letter-spacing: 0.5px; color: var(--muted); margin-bottom: 5px;
     }
-    select, input, textarea {
-      width: 100%;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 14px;
-      outline: none;
+    select, input {
+      width: 100%; background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); padding: 10px 12px; border-radius: 8px; font-size: 14px;
     }
-    select:focus, input:focus, textarea:focus { border-color: var(--accent); }
     .btn {
-      width: 100%;
-      padding: 12px;
-      border: none;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      background: var(--accent);
-      color: #fff;
-      margin-top: 10px;
-      transition: opacity 0.15s;
+      width: 100%; padding: 12px; border: none; border-radius: 8px;
+      font-size: 14px; font-weight: 700; cursor: pointer;
+      background: var(--accent); color: #fff; margin-top: 10px;
     }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.5; }
     .btn-secondary {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 12px;
-      font-size: 12px;
-      margin-top: 8px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); padding: 9px 12px; font-size: 12px; margin-top: 8px;
     }
-    .keys-panel { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
-    .keys-panel.open { display: block; }
+    .keys-panel { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .keys-panel.hidden { display: none; }
     .hint { font-size: 11px; color: var(--muted); margin-top: 4px; }
     .hint a { color: #60a5fa; text-decoration: none; }
-    .telemetry-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-top: 8px;
-    }
-    .metric {
-      background: var(--surface-2);
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-    }
+    .telemetry-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+    .metric { background: var(--surface-2); padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); }
     .metric .k { font-size: 10px; color: var(--muted); text-transform: uppercase; }
-    .metric .v { font-size: 13px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
-    .status-bar {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 8px;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .metric .v { font-size: 13px; font-weight: 700; margin-top: 2px; }
+    .status-bar { font-size: 12px; color: var(--muted); margin-top: 8px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
     .section-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: 10px;
-      padding: 14px;
-      margin-bottom: 12px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-left: 4px solid var(--accent); border-radius: 10px;
+      padding: 14px; margin-bottom: 12px;
     }
-    .section-card.bias { border-left-color: var(--accent); }
     .section-card.roles { border-left-color: var(--purple); }
     .section-card.bull { border-left-color: var(--green); }
     .section-card.bear { border-left-color: var(--red); }
     .section-card.devil { border-left-color: var(--amber); }
     .section-card.next24 { border-left-color: #38bdf8; }
     .section-card.verdict { border-left-color: #f43f5e; }
-    .section-title {
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-      color: #fff;
-    }
-    .section-body {
-      font-size: 13.5px;
-      white-space: pre-wrap;
-      color: var(--text);
-    }
+    .section-title { font-size: 13px; font-weight: 800; text-transform: uppercase; margin-bottom: 8px; color: #fff; }
+    .section-body { font-size: 13.5px; white-space: pre-wrap; color: var(--text); }
     .error-box {
-      background: rgba(239, 68, 68, 0.12);
-      border: 1px solid rgba(239, 68, 68, 0.4);
-      color: #fca5a5;
-      padding: 12px;
-      border-radius: 8px;
-      font-size: 13px;
-      margin-bottom: 12px;
+      background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5; padding: 12px; border-radius: 8px; font-size: 13px; margin-bottom: 12px;
     }
   </style>
 </head>
 <body>
-
   <header>
     <h1>5-Role Crypto Research Desk</h1>
-    <span class="badge" id="toggleKeysBtn">Free API Keys</span>
+    <button type="button" class="badge" id="toggleKeysBtn">Hide/Show Keys</button>
   </header>
 
   <div class="card">
     <div class="grid-2">
       <div>
         <label for="assetSelect">Watchlist Asset</label>
-        <select id="assetSelect"></select>
+        <select id="assetSelect">
+          <option value="BTCUSDT">BTCUSDT</option>
+          <option value="ETHUSDT">ETHUSDT</option>
+          <option value="SOLUSDT">SOLUSDT</option>
+          <option value="PEPEUSDT">PEPEUSDT</option>
+          <option value="BONKUSDT">BONKUSDT</option>
+          <option value="SHIBUSDT">SHIBUSDT</option>
+          <option value="USELESSUSDT">USELESSUSDT</option>
+          <option value="SPACEUSDT">SPACEUSDT</option>
+          <option value="MOVEUSDT">MOVEUSDT</option>
+          <option value="ZECUSDT">ZECUSDT</option>
+          <option value="SPXUSDT">SPXUSDT</option>
+          <option value="PEOPLEUSDT">PEOPLEUSDT</option>
+          <option value="PENGUUSDT">PENGUUSDT</option>
+          <option value="FARTCOINUSDT">FARTCOINUSDT</option>
+          <option value="LINEAUSDT">LINEAUSDT</option>
+          <option value="MEMEUSDT">MEMEUSDT</option>
+          <option value="PUMPUSDT">PUMPUSDT</option>
+          <option value="AIXBTUSDT">AIXBTUSDT</option>
+          <option value="BRETTUSDT">BRETTUSDT</option>
+          <option value="FOGOUSDT">FOGOUSDT</option>
+          <option value="GOOGLUSDT">GOOGLUSDT</option>
+          <option value="FLOKIUSDT">FLOKIUSDT</option>
+          <option value="IWMUSDT">IWMUSDT</option>
+          <option value="MOODENGUSDT">MOODENGUSDT</option>
+          <option value="NEARUSDT">NEARUSDT</option>
+        </select>
       </div>
       <div>
         <label for="customAsset">Or Custom Symbol</label>
@@ -199,7 +136,7 @@
           <div class="hint">Free ($0): <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a></div>
         </div>
         <div>
-          <label for="geminiKey">Gemini API Key (Auto-Fallback)</label>
+          <label for="geminiKey">Gemini API Key (Fallback)</label>
           <input type="password" id="geminiKey" placeholder="AIza..." />
           <div class="hint">Free ($0): <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a></div>
         </div>
@@ -226,22 +163,6 @@
   <div id="outputContainer"></div>
 
 <script>
-  const WATCHLIST = [
-    "BTCUSDT","ETHUSDT","SOLUSDT","PEPEUSDT","BONKUSDT",
-    "SHIBUSDT","USELESSUSDT","SPACEUSDT","MOVEUSDT","ZECUSDT",
-    "SPXUSDT","PEOPLEUSDT","PENGUUSDT","FARTCOINUSDT","LINEAUSDT",
-    "MEMEUSDT","PUMPUSDT","AIXBTUSDT","BRETTUSDT","FOGOUSDT",
-    "GOOGLUSDT","FLOKIUSDT","IWMUSDT","MOODENGUSDT","NEARUSDT"
-  ];
-
-  const assetSelect = document.getElementById("assetSelect");
-  WATCHLIST.forEach(sym => {
-    const opt = document.createElement("option");
-    opt.value = sym;
-    opt.textContent = sym;
-    assetSelect.appendChild(opt);
-  });
-
   const keysPanel = document.getElementById("keysPanel");
   const groqInput = document.getElementById("groqKey");
   const geminiInput = document.getElementById("geminiKey");
@@ -250,111 +171,200 @@
 
   groqInput.value = localStorage.getItem("desk_groq_key") || "";
   geminiInput.value = localStorage.getItem("desk_gemini_key") || "";
-  if (!groqInput.value && !geminiInput.value) keysPanel.classList.add("open");
+  if (groqInput.value || geminiInput.value) keysPanel.classList.add("hidden");
 
   document.getElementById("toggleKeysBtn").addEventListener("click", () => {
-    keysPanel.classList.toggle("open");
+    keysPanel.classList.toggle("hidden");
   });
 
   document.getElementById("saveKeysBtn").addEventListener("click", () => {
     localStorage.setItem("desk_groq_key", groqInput.value.trim());
     localStorage.setItem("desk_gemini_key", geminiInput.value.trim());
     statusText.textContent = "API keys saved locally in your browser.";
-    keysPanel.classList.remove("open");
+    keysPanel.classList.add("hidden");
   });
 
   async function safeJson(url) {
     const res = await fetch(url);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`); return res.json(); }  async function fetchMarketTelemetry(symbol) { const ts = new Date().toISOString(); const data = { symbol, timestamp_utc: ts, source: "UNKNOWN", source_url: "UNKNOWN", last_price: "UNKNOWN", price_change_24h_pct: "UNKNOWN", high_24h: "UNKNOWN", low_24h: "UNKNOWN", quote_volume_24h: "UNKNOWN", funding_rate_pct: "UNKNOWN", open_interest: "UNKNOWN", long_short_ratio_1h: "UNKNOWN", top_ask_walls: "UNKNOWN", top_bid_walls: "UNKNOWN" };  // 1. Try Binance Futures Public API try { const [ticker, premium, oi, depth] = await Promise.all([ safeJson(`https://fapi.binance.com/fapi/v1/ticker/24hr?symbol=${symbol}`),
-        safeJson(`https://fapi.binance.com/fapi/v1/premiumIndex?symbol=${symbol}`), safeJson(`https://fapi.binance.com/fapi/v1/openInterest?symbol=${symbol}`),
-        safeJson(`https://fapi.binance.com/fapi/v1/depth?symbol=${symbol}&limit=20`) ]);  data.source = "Binance Futures Public API"; data.source_url = `https://fapi.binance.com/fapi/v1/ticker/24hr?symbol=${symbol}`;
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return res.json();
+  }
+
+  async function fetchMarketTelemetry(symbol) {
+    const data = {
+      symbol, timestamp_utc: new Date().toISOString(),
+      source: "UNKNOWN", last_price: "UNKNOWN", price_change_24h_pct: "UNKNOWN",
+      high_24h: "UNKNOWN", low_24h: "UNKNOWN", quote_volume_24h: "UNKNOWN",
+      funding_rate_pct: "UNKNOWN", open_interest: "UNKNOWN",
+      long_short_ratio_1h: "UNKNOWN", top_ask_walls: "UNKNOWN", top_bid_walls: "UNKNOWN"
+    };
+    try {
+      const [ticker, premium, oi, depth] = await Promise.all([
+        safeJson(`https://fapi.binance.com/fapi/v1/ticker/24hr?symbol=${symbol}`),
+        safeJson(`https://fapi.binance.com/fapi/v1/premiumIndex?symbol=${symbol}`),
+        safeJson(`https://fapi.binance.com/fapi/v1/openInterest?symbol=${symbol}`),
+        safeJson(`https://fapi.binance.com/fapi/v1/depth?symbol=${symbol}&limit=20`)
+      ]);
+      data.source = "Binance Futures Public API";
       data.last_price = ticker.lastPrice;
-      data.price_change_24h_pct = `${parseFloat(ticker.priceChangePercent).toFixed(2)}\%`; data.high_24h = ticker.highPrice; data.low_24h = ticker.lowPrice; data.quote_volume_24h = `$${Math.round(parseFloat(ticker.quoteVolume)).toLocaleString()}`;
-      data.funding_rate_pct = `${(parseFloat(premium.lastFundingRate) * 100).toFixed(4)}\%`; data.open_interest = `${parseFloat(oi.openInterest).toLocaleString()} contracts`;
-
-      const asks = (depth.asks || []).slice(0, 10)
-        .map(a => ({ p: parseFloat(a[0]), q: parseFloat(a[1]), usd: parseFloat(a[0]) * parseFloat(a[1]) }))
-        .sort((a, b) => b.usd - a.usd).slice(0, 3)
-        .map(x => `${x.p} ($${Math.round(x.usd).toLocaleString()})`).join(" | ");
-
-      const bids = (depth.bids || []).slice(0, 10)
-        .map(b => ({ p: parseFloat(b[0]), q: parseFloat(b[1]), usd: parseFloat(b[0]) * parseFloat(b[1]) }))
-        .sort((a, b) => b.usd - a.usd).slice(0, 3)
-        .map(x => `${x.p} ($${Math.round(x.usd).toLocaleString()})`).join(" \vert{} ");  if (asks) data.top_ask_walls = asks; if (bids) data.top_bid_walls = bids;  try { const ls = await safeJson(`https://fapi.binance.com/futures/data/globalLongShortAccountRatio?symbol=${symbol}&period=1h&limit=1`);
-        if (Array.isArray(ls) && ls[0]) {
-          data.long_short_ratio_1h = `${ls[0].longShortRatio} (Long${(parseFloat(ls[0].longAccount)*100).toFixed(1)}% / Short ${(parseFloat(ls[0].shortAccount)*100).toFixed(1)}\%)`; } } catch (_) {}  return data; } catch (_) {}  // 2. Fallback: Binance Spot Public API try { const [ticker, depth] = await Promise.all([ safeJson(`https://api.binance.com/api/v3/ticker/24hr?symbol=${symbol}`),
-        safeJson(`https://api.binance.com/api/v3/depth?symbol=${symbol}&limit=20`) ]); data.source = "Binance Spot Public API (No Perp Data)"; data.source_url = `https://api.binance.com/api/v3/ticker/24hr?symbol=${symbol}`;
-      data.last_price = ticker.lastPrice;
-      data.price_change_24h_pct = `${parseFloat(ticker.priceChangePercent).toFixed(2)}\%`; data.high_24h = ticker.highPrice; data.low_24h = ticker.lowPrice; data.quote_volume_24h = `$${Math.round(parseFloat(ticker.quoteVolume)).toLocaleString()}`;
-
-      const asks = (depth.asks || []).slice(0, 10)
-        .map(a => ({ p: parseFloat(a[0]), usd: parseFloat(a[0]) * parseFloat(a[1]) }))
-        .sort((a, b) => b.usd - a.usd).slice(0, 3)
-        .map(x => `${x.p} ($${Math.round(x.usd).toLocaleString()})`).join(" | ");
-      const bids = (depth.bids || []).slice(0, 10)
-        .map(b => ({ p: parseFloat(b[0]), usd: parseFloat(b[0]) * parseFloat(b[1]) }))
-        .sort((a, b) => b.usd - a.usd).slice(0, 3)
-        .map(x => `${x.p} ($${Math.round(x.usd).toLocaleString()})`).join(" | ");
-
+      data.price_change_24h_pct = `${parseFloat(ticker.priceChangePercent).toFixed(2)}%`;
+      data.high_24h = ticker.highPrice;
+      data.low_24h = ticker.lowPrice;
+      data.quote_volume_24h = `$${Math.round(parseFloat(ticker.quoteVolume)).toLocaleString()}`;
+      data.funding_rate_pct = `${(parseFloat(premium.lastFundingRate) * 100).toFixed(4)}%`;
+      data.open_interest = `${parseFloat(oi.openInterest).toLocaleString()} contracts`;
+      const asks = (depth.asks || []).slice(0, 10).map(a => ({ p: +a[0], usd: +a[0] * +a[1] })).sort((a, b) => b.usd - a.usd).slice(0, 3).map(x => `${x.p} ($${Math.round(x.usd).toLocaleString()})`).join(" | ");
+      const bids = (depth.bids || []).slice(0, 10).map(b => ({ p: +b[0], usd: +b[0] * +b[1] })).sort((a, b) => b.usd - a.usd).slice(0, 3).map(x => `${x.p} ($${Math.round(x.usd).toLocaleString()})`).join(" | ");
       if (asks) data.top_ask_walls = asks;
       if (bids) data.top_bid_walls = bids;
+      try {
+        const ls = await safeJson(`https://fapi.binance.com/futures/data/globalLongShortAccountRatio?symbol=${symbol}&period=1h&limit=1`);
+        if (ls && ls[0]) data.long_short_ratio_1h = `${ls[0].longShortRatio} (L ${(ls[0].longAccount*100).toFixed(1)}% / S ${(ls[0].shortAccount*100).toFixed(1)}%)`;
+      } catch (_) {}
       return data;
     } catch (_) {}
 
-    // 3. Fallback: MEXC Spot Public API
     try {
-      const ticker = await safeJson(`https://api.mexc.com/api/v3/ticker/24hr?symbol=${symbol}`); data.source = "MEXC Spot Public API (No Perp Data)"; data.source_url = `https://api.mexc.com/api/v3/ticker/24hr?symbol=${symbol}`;
+      const ticker = await safeJson(`https://api.binance.com/api/v3/ticker/24hr?symbol=${symbol}`);
+      data.source = "Binance Spot Public API";
       data.last_price = ticker.lastPrice;
-      data.price_change_24h_pct = `${(parseFloat(ticker.priceChangePercent) * 100).toFixed(2)}\%`; data.high_24h = ticker.highPrice; data.low_24h = ticker.lowPrice; data.quote_volume_24h = `$${Math.round(parseFloat(ticker.quoteVolume)).toLocaleString()}`;
+      data.price_change_24h_pct = `${parseFloat(ticker.priceChangePercent).toFixed(2)}%`;
+      data.high_24h = ticker.highPrice;
+      data.low_24h = ticker.lowPrice;
+      data.quote_volume_24h = `$${Math.round(parseFloat(ticker.quoteVolume)).toLocaleString()}`;
       return data;
     } catch (_) {}
 
+    try {
+      const ticker = await safeJson(`https://api.mexc.com/api/v3/ticker/24hr?symbol=${symbol}`);
+      data.source = "MEXC Spot Public API";
+      data.last_price = ticker.lastPrice;
+      data.price_change_24h_pct = `${(parseFloat(ticker.priceChangePercent) * 100).toFixed(2)}%`;
+      data.high_24h = ticker.highPrice;
+      data.low_24h = ticker.lowPrice;
+      data.quote_volume_24h = `$${Math.round(parseFloat(ticker.quoteVolume)).toLocaleString()}`;
+      return data;
+    } catch (_) {}
     return data;
   }
 
   function renderTelemetry(t) {
-    const card = document.getElementById("telemetryCard");
-    const grid = document.getElementById("telemetryGrid");
-    document.getElementById("telemetrySource").textContent = `${t.source} •${t.timestamp_utc}`;
-    card.style.display = "block";
+    document.getElementById("telemetryCard").style.display = "block";
+    document.getElementById("telemetrySource").textContent = `${t.source} • ${t.timestamp_utc}`;
     const items = [
-      ["Last Price", t.last_price],
-      ["24h Change", t.price_change_24h_pct],
-      ["24h Range", `${t.low_24h} –${t.high_24h}`],
-      ["24h Volume", t.quote_volume_24h],
-      ["Funding Rate", t.funding_rate_pct],
-      ["Open Interest", t.open_interest],
-      ["Long/Short (1h)", t.long_short_ratio_1h],
-      ["Ask Walls", t.top_ask_walls],
+      ["Last Price", t.last_price], ["24h Change", t.price_change_24h_pct],
+      ["24h Range", `${t.low_24h} – ${t.high_24h}`], ["24h Volume", t.quote_volume_24h],
+      ["Funding Rate", t.funding_rate_pct], ["Open Interest", t.open_interest],
+      ["Long/Short (1h)", t.long_short_ratio_1h], ["Ask Walls", t.top_ask_walls],
       ["Bid Walls", t.top_bid_walls]
     ];
-    grid.innerHTML = items.map(([k, v]) =>
+    document.getElementById("telemetryGrid").innerHTML = items.map(([k, v]) =>
       `<div class="metric"><div class="k">${k}</div><div class="v">${v}</div></div>`
     ).join("");
   }
 
-  function buildSystemPrompt() {
-    return `<goal>
-Act as my crypto research desk for the requested asset.
-Analyze the market through 5 different roles. Your job is to challenge my bias, identify risks, and build a clear market outlook.
-Do not execute trades.
-</goal>
+  const SYSTEM_PROMPT = `Act as a crypto research desk. Analyze through 5 roles: 1. MACRO, 2. ONCHAIN, 3. LIQUIDITY, 4. SENTIMENT, 5. DEVIL'S ADVOCATE. Do not execute trades.
+Rules: Prioritize verified payload data; include sources & UTC timestamps; NEVER invent prices, flows, funding, or news; explicitly say UNKNOWN for unavailable data (like live Macro or private Onchain flows); separate facts from interpretation; never treat liquidation levels as guaranteed targets; give bullish & bearish scenarios with invalidation; challenge user bias.
+Output these exact 7 headings prefixed with "### ":
+### 1. MARKET BIAS
+### 2. THE 5-ROLE BRIEF
+### 3. BULLISH SCENARIO
+### 4. BEARISH SCENARIO
+### 5. DEVIL'S ADVOCATE
+### 6. NEXT 24 HOURS
+### 7. FINAL VERDICT`;
 
-<roles>
-1. MACRO: Analyze economic events, Fed policy, DXY, bond yields, equities, and broader risk sentiment.
-2. ONCHAIN: Analyze exchange flows, whale activity, holder behavior, and accumulation/distribution. Only use figures with identifiable sources.
-3. LIQUIDITY: Identify key support/resistance levels, liquidity clusters, equal highs/lows, liquidity sweeps, and potential traps.
-4. SENTIMENT: Analyze funding rates, open interest, long/short positioning, and market sentiment. Look for crowded trades and extreme positioning.
-5. DEVIL'S ADVOCATE: Challenge the main market thesis and any user bias.
-</roles>
+  async function callGroq(apiKey, userPrompt) {
+    const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": `Bearer ${apiKey}` },
+      body: JSON.stringify({
+        model: "llama-3.3-70b-versatile", temperature: 0.2,
+        messages: [{ role: "system", content: SYSTEM_PROMPT }, { role: "user", content: userPrompt }]
+      })
+    });
+    if (!res.ok) throw new Error(`Groq Error ${res.status}: ${await res.text()}`);
+    const json = await res.json();
+    return json.choices[0].message.content;
+  }
 
-<rules>
-- Prioritize current, verifiable market data provided in the user payload.
-- Include sources and timestamps for key figures.
-- Never invent prices, flows, funding, or news.
-- If data is unavailable (such as live Macro feeds or private Onchain whale flows not in the payload), explicitly say UNKNOWN.
-- Separate confirmed facts from interpretation.
-- Never treat a liquidation level as a guaranteed target.
-- Consider bullish and bearish scenarios.
-- Identify what would invalidate each scenario.
-- Keep the analysis short, direct, and actionable
+  async function callGemini(apiKey, userPrompt) {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+        contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+        generationConfig: { temperature: 0.2 }
+      })
+    });
+    if (!res.ok) throw new Error(`Gemini Error ${res.status}: ${await res.text()}`);
+    const json = await res.json();
+    return json.candidates[0].content.parts[0].text;
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  }
+
+  function renderOutput(md) {
+    const sections = md.split(/^###\s+/m).filter(Boolean);
+    const clsMap = ["bias", "roles", "bull", "bear", "devil", "next24", "verdict"];
+    document.getElementById("outputContainer").innerHTML = sections.map((sec, i) => {
+      const lines = sec.split("\n");
+      return `<div class="section-card ${clsMap[i] || "bias"}">
+        <div class="section-title">${escapeHtml(lines[0].trim())}</div>
+        <div class="section-body">${escapeHtml(lines.slice(1).join("\n").trim())}</div>
+      </div>`;
+    }).join("");
+  }
+
+  document.getElementById("runBtn").addEventListener("click", async () => {
+    const errBox = document.getElementById("errorContainer");
+    const outBox = document.getElementById("outputContainer");
+    errBox.innerHTML = ""; outBox.innerHTML = "";
+    const groqKey = groqInput.value.trim();
+    const geminiKey = geminiInput.value.trim();
+    if (!groqKey && !geminiKey) {
+      keysPanel.classList.remove("hidden");
+      errBox.innerHTML = `<div class="error-box">Paste at least one free API key (Groq or Gemini) above and tap Save Keys in Browser.</div>`;
+      return;
+    }
+    const symbol = document.getElementById("customAsset").value.trim().toUpperCase() || document.getElementById("assetSelect").value;
+    const userBias = document.getElementById("userBias").value.trim() || "None provided";
+    const runBtn = document.getElementById("runBtn");
+    runBtn.disabled = true; engineBadge.textContent = "";
+    statusText.textContent = `Fetching live data for ${symbol}...`;
+    try {
+      const telemetry = await fetchMarketTelemetry(symbol);
+      renderTelemetry(telemetry);
+      const userPrompt = `ASSET: ${symbol}\nUSER BIAS (UNVERIFIED): ${userBias}\nVERIFIED TELEMETRY:\n${JSON.stringify(telemetry, null, 2)}`;
+      let report = "";
+      if (groqKey) {
+        try {
+          statusText.textContent = "Analyzing via Groq LPU...";
+          report = await callGroq(groqKey, userPrompt);
+          engineBadge.textContent = "Engine: Groq";
+        } catch (e) {
+          if (!geminiKey) throw e;
+          statusText.textContent = "Falling back to Gemini...";
+          report = await callGemini(geminiKey, userPrompt);
+          engineBadge.textContent = "Engine: Gemini";
+        }
+      } else {
+        statusText.textContent = "Analyzing via Gemini...";
+        report = await callGemini(geminiKey, userPrompt);
+        engineBadge.textContent = "Engine: Gemini";
+      }
+      renderOutput(report);
+      statusText.textContent = `Done • ${new Date().toUTCString()}`;
+    } catch (err) {
+      errBox.innerHTML = `<div class="error-box">${escapeHtml(err.message)}</div>`;
+      statusText.textContent = "Error — check API key or connection.";
+    } finally {
+      runBtn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
